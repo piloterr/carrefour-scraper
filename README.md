@@ -298,7 +298,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `nutriscore` | string |  |
 | `more_offers` | object |  |
 | `more_offers.count` | integer |  |
-| `more_offers.best_offer_id` | object |  |
+| `more_offers.best_offer_id` | null |  |
 
 ## Carrefour Search API
 
