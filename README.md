@@ -16,9 +16,9 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Carrefour Product API](#carrefour-product-api) | `/v2/carrefour/product` | 2 | Read one Carrefour.fr product from its page URL. Every product returns the same keys |
-| [Carrefour Search API](#carrefour-search-api) | `/v2/carrefour/search` | 2 | Search for products on Carrefour by keyword or URL, returning structured listings with prices, ratings, and pagination. |
-| [Carrefour Suggest API](#carrefour-suggest-api) | `/v2/carrefour/suggest` | 1 | Get product suggestions from Carrefour by keyword or EAN, returning matching products with pricing, availability, and product details. |
+| [Carrefour Product API](#carrefour-product-api) | `/v2/carrefour/product` | 200 | Read one Carrefour.fr product from its page URL. Every product returns the same keys |
+| [Carrefour Search API](#carrefour-search-api) | `/v2/carrefour/search` | 200 | Search for products on Carrefour by keyword or URL, returning structured listings with prices, ratings, and pagination. |
+| [Carrefour Suggest API](#carrefour-suggest-api) | `/v2/carrefour/suggest` | 100 | Get product suggestions from Carrefour by keyword or EAN, returning matching products with pricing, availability, and product details. |
 
 ## Table of contents
 
@@ -52,7 +52,7 @@ pip install requests        # Python
 
 Read one Carrefour.fr product from its page URL. Every product returns the same keys: price, brand, pack size, Nutriscore, categories, unit price, and customer reviews.
 
-`GET | POST https://api.piloterr.com/v2/carrefour/product` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/carrefour/product` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -304,7 +304,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search for products on Carrefour by keyword or URL, returning structured listings with prices, ratings, and pagination.
 
-`GET | POST https://api.piloterr.com/v2/carrefour/search` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/carrefour/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -448,7 +448,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Get product suggestions from Carrefour by keyword or EAN, returning matching products with pricing, availability, and product details.
 
-`GET | POST https://api.piloterr.com/v2/carrefour/suggest` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/carrefour/suggest` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -619,7 +619,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/carrefour/product` **2**, `/v2/carrefour/search` **2**, `/v2/carrefour/suggest` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/carrefour/product` **200**, `/v2/carrefour/search` **200**, `/v2/carrefour/suggest` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Carrefour API return?
 
