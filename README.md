@@ -1,24 +1,24 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Carrefour Scraper API by Piloterr – scrape Carrefour data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=carrefour-scraper"><img src="images/banner.png" alt="Carrefour Scraper API by Piloterr – scrape Carrefour data as JSON" width="100%"></a>
 </p>
 
 # Carrefour Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=carrefour-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Carrefour Scraper API** lets you extract public data from Carrefour as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Carrefour Product API** — Read one Carrefour.fr product from its page URL.
-- **Carrefour Search API** — Search for products on Carrefour by keyword or URL, returning structured listings with prices, ratings, and pagination.
-- **Carrefour Suggest API** — Get product suggestions from Carrefour by keyword or EAN, returning matching products with pricing, availability, and product details.
+- **Carrefour Product API** — Returns a carrefour.fr product page as JSON: title, brand, price, unit price, categories, Nutri-Score, nutrition and maker contacts.
+- **Carrefour Search API** — Searches carrefour.fr by keyword or search URL and returns product cards with title, price, rating and pagination, for price tracking and catalogs.
+- **Carrefour Suggest API** — Suggests Carrefour France products for a keyword or EAN barcode, with price, packaging and categories, to power typeahead or match a barcode.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Carrefour Product API](#carrefour-product-api) | `/v2/carrefour/product` | 200 | Read one Carrefour.fr product from its page URL. Every product returns the same keys |
-| [Carrefour Search API](#carrefour-search-api) | `/v2/carrefour/search` | 200 | Search for products on Carrefour by keyword or URL, returning structured listings with prices, ratings, and pagination. |
-| [Carrefour Suggest API](#carrefour-suggest-api) | `/v2/carrefour/suggest` | 100 | Get product suggestions from Carrefour by keyword or EAN, returning matching products with pricing, availability, and product details. |
+| [Carrefour Product API](#carrefour-product-api) | `/v2/carrefour/product` | 200 | Returns a carrefour.fr product page as JSON |
+| [Carrefour Search API](#carrefour-search-api) | `/v2/carrefour/search` | 200 | Searches carrefour.fr by keyword or search URL and returns product cards with title, price, rating and pagination, for price tracking and catalogs. |
+| [Carrefour Suggest API](#carrefour-suggest-api) | `/v2/carrefour/suggest` | 100 | Suggests Carrefour France products for a keyword or EAN barcode, with price, packaging and categories, to power typeahead or match a barcode. |
 
 ## Table of contents
 
@@ -36,7 +36,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=carrefour-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -50,7 +50,7 @@ pip install requests        # Python
 
 ## Carrefour Product API
 
-Read one Carrefour.fr product from its page URL. Every product returns the same keys: price, brand, pack size, Nutriscore, categories, unit price, and customer reviews.
+Returns a carrefour.fr product page as JSON: title, brand, price, unit price, categories, Nutri-Score, nutrition and maker contacts.
 
 `GET | POST https://api.piloterr.com/v2/carrefour/product` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -58,7 +58,7 @@ Read one Carrefour.fr product from its page URL. Every product returns the same 
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Product page URL on www.carrefour.fr. The path starts with `/p/`. |
+| `query` | string | ✅ | URL of a product page on www.carrefour.fr, with a path that starts with /p/. A URL on another website returns 400 and a product that does not exist returns 404. |
 
 ### Python example
 
@@ -85,9 +85,6 @@ print(json.dumps(data, indent=2, ensure_ascii=False)[:2000])
 
 ```typescript
 type CarrefourProduct = {
-  id?: string;
-  ean?: string;
-  slug?: string;
   brand?: string;
   image?: string;
   price?: string;
@@ -189,9 +186,6 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "id": "3155251205425",
-  "ean": "3155251205425",
-  "slug": "creme-fraiche-epaisse-legere-15-mg-bridelice-3155251205425",
   "brand": "BRIDELICE",
   "image": "https://media.carrefour.fr/media/referential/media/401fcdeffbdc46d69f04f16ff1c15acd/p_1500x1500/03155251205425_H1N1_s02.png",
   "price": "1,99€",
@@ -274,35 +268,35 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `ean` | string |  |
-| `slug` | string |  |
-| `brand` | string |  |
-| `image` | string |  |
-| `price` | string |  |
-| `title` | string |  |
-| `contact` | object |  |
+| `brand` | string | Brand of the product. |
+| `image` | string | URL of the main product image at its largest listed size. |
+| `price` | string | Offer price as text with the euro sign. |
+| `title` | string | Product title. |
+| `contact` | object | consumer and operator contacts, each with company_name, address, phone, email and website. |
 | `contact.consumer` | object |  |
 | `contact.operator` | object |  |
-| `currency` | string |  |
-| `features` | object |  |
+| `currency` | string | Currency sign of the price. |
+| `features` | object | Legal name, ingredients and nutrition values, present when the page has them. |
 | `features.nom_legal` | string |  |
 | `features.ingredients` | string |  |
 | `features.valeurs_nutritionnelles` | object |  |
-| `packaging` | string |  |
-| `categories[]` | object[] |  |
+| `packaging` | string | Packaging and net quantity as written by the shop. |
+| `categories[]` | object[] | Category path, each with id, slug, label and level. |
 | `categories[].id` | string |  |
 | `categories[].slug` | string |  |
 | `categories[].label` | string |  |
 | `categories[].level` | integer |  |
-| `nutriscore` | string |  |
-| `more_offers` | object |  |
+| `nutriscore` | string | Nutri-Score value given by the page, or null. |
+| `more_offers` | object | Number of other offers, with the best offer id and price. |
 | `more_offers.count` | integer |  |
 | `more_offers.best_offer_id` | null |  |
+| `more_offers.best_offer_price` | null |  |
+| `price_float` | number | Offer price as a number. |
+| `short_title` | string | Short product title. |
 
 ## Carrefour Search API
 
-Search for products on Carrefour by keyword or URL, returning structured listings with prices, ratings, and pagination.
+Searches carrefour.fr by keyword or search URL and returns product cards with title, price, rating and pagination, for price tracking and catalogs.
 
 `GET | POST https://api.piloterr.com/v2/carrefour/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -310,9 +304,9 @@ Search for products on Carrefour by keyword or URL, returning structured listing
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Search keyword or full Carrefour search page URL. |
-| `domain` | string | — | Carrefour domain to search on. |
-| `page` | number | — | Page number to retrieve. |
+| `query` | string | ✅ | Keyword, or full search page URL on www.carrefour.fr. |
+| `domain` | string | — | Carrefour domain to search on. Only fr (carrefour.fr) is supported and it is the default. |
+| `page` | number | — | Results page for a keyword search. When query is a full URL, the page written in that URL applies. |
 
 ### Python example
 
@@ -428,7 +422,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Product cards of the page: id, slug, title, image, price (text), price_float, currency, rating, reviews_count and sponsored. |
 | `results[].id` | string |  |
 | `results[].slug` | string |  |
 | `results[].image` | string |  |
@@ -439,14 +433,14 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].sponsored` | boolean |  |
 | `results[].price_float` | number |  |
 | `results[].reviews_count` | integer |  |
-| `pagination` | object |  |
+| `pagination` | object | current page number, next page number (null on the last page) and has_next_page. |
 | `pagination.next` | integer |  |
 | `pagination.current` | integer |  |
 | `pagination.has_next_page` | boolean |  |
 
 ## Carrefour Suggest API
 
-Get product suggestions from Carrefour by keyword or EAN, returning matching products with pricing, availability, and product details.
+Suggests Carrefour France products for a keyword or EAN barcode, with price, packaging and categories, to power typeahead or match a barcode.
 
 `GET | POST https://api.piloterr.com/v2/carrefour/suggest` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -454,7 +448,7 @@ Get product suggestions from Carrefour by keyword or EAN, returning matching pro
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Search keyword or EAN code to get product suggestions from Carrefour. |
+| `query` | string | ✅ | Keyword (brand or product type) or EAN barcode to get product suggestions for, on carrefour.fr only. |
 
 ### Python example
 
@@ -497,10 +491,10 @@ type CarrefourSuggest = {
       offers?: Record<string, unknown>;
       packaging?: string;
       categories?: Record<string, unknown>[];
-      nutriscore?: unknown;
-      shorttitle?: string;
-      businesstype?: string;
-      customerreviews?: Record<string, unknown>;
+      nutriscore?: Record<string, unknown>;
+      short_title?: string;
+      business_type?: string;
+      customer_reviews?: Record<string, unknown>;
     };
   }[];
 };
@@ -539,28 +533,53 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "id": "product-5000112611861",
+      "id": "product-3017620422003",
       "type": "product",
       "links": {
-        "self": "/p/soda-au-cola-gout-original-coca-cola-5000112611861",
-        "reviews": "/product/5000112611861/reviews"
+        "self": "/p/pate-a-tartiner-noisettes-cacao-nutella-3017620422003",
+        "reviews": "/product/3017620422003/reviews"
       },
       "attributes": {
-        "ean": "5000112611861",
-        "slug": "soda-au-cola-gout-original-coca-cola",
-        "brand": "COCA-COLA",
-        "title": "Soda au Cola Goût Original COCA-COLA",
-        "format": "1,75L",
+        "ean": "3017620422003",
+        "slug": "pate-a-tartiner-noisettes-cacao-nutella",
+        "brand": "NUTELLA",
+        "title": "Pâte à Tartiner Noisettes Cacao NUTELLA",
+        "format": "400g",
         "offers": {},
-        "packaging": "la bouteille d'1,75L",
+        "packaging": "le pot de 400g",
         "categories": [
           {},
           {}
         ],
-        "nutriscore": null,
-        "shorttitle": "Soda au Cola Goût Original COCA-COLA",
-        "businesstype": "food",
-        "customerreviews": {}
+        "nutriscore": {},
+        "short_title": "Pâte à Tartiner Noisettes Cacao NUTELLA",
+        "business_type": "food",
+        "customer_reviews": {}
+      }
+    },
+    {
+      "id": "product-3017620429484",
+      "type": "product",
+      "links": {
+        "self": "/p/pate-a-tartiner-noisettes-et-cacao-nutella-3017620429484",
+        "reviews": "/product/3017620429484/reviews"
+      },
+      "attributes": {
+        "ean": "3017620429484",
+        "slug": "pate-a-tartiner-noisettes-et-cacao-nutella",
+        "brand": "NUTELLA",
+        "title": "Pâte à Tartiner Noisettes et Cacao NUTELLA",
+        "format": "825g",
+        "offers": {},
+        "packaging": "le pot de 825g",
+        "categories": [
+          {},
+          {}
+        ],
+        "nutriscore": {},
+        "short_title": "Pâte à Tartiner Noisettes et Cacao NUTELLA",
+        "business_type": "food",
+        "customer_reviews": {}
       }
     }
   ]
@@ -571,7 +590,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Suggested products, each with id, type, links and attributes such as ean, brand, title, packaging, categories, offers with price, nutriscore and customer review |
 | `results[].id` | string |  |
 | `results[].type` | string |  |
 | `results[].links` | object |  |
@@ -604,7 +623,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Carrefour plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Carrefour plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=carrefour-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -620,11 +639,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/carrefour/product` **200**, `/v2/carrefour/search` **200**, `/v2/carrefour/suggest` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/carrefour/product` **200**, `/v2/carrefour/search` **200**, `/v2/carrefour/suggest` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=carrefour-scraper) for plans.
 
 ### What data does the Carrefour API return?
 
-Each endpoint returns structured JSON: **Carrefour Product** — `id`, `ean`, `slug`, `brand`, `image`, `price`; **Carrefour Search** — `results[]`, `results[].id`, `results[].slug`, `results[].image`, `results[].price`, `results[].title`; **Carrefour Suggest** — `results[]`, `results[].id`, `results[].type`, `results[].links`, `results[].attributes`.
+Each endpoint returns structured JSON: **Carrefour Product** — `brand`, `image`, `price`, `title`, `contact`, `contact.consumer`; **Carrefour Search** — `results[]`, `results[].id`, `results[].slug`, `results[].image`, `results[].price`, `results[].title`; **Carrefour Suggest** — `results[]`, `results[].id`, `results[].type`, `results[].links`, `results[].attributes`.
 
 ### How do I paginate Carrefour results?
 
@@ -667,20 +686,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=carrefour-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=carrefour-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=carrefour-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=carrefour-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Carrefour is a trademark of its respective owner. This repository is not affiliated with or endorsed by Carrefour. Examples are released under the MIT license.</sub>
